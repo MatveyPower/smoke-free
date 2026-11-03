@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4ee">
+  <title>Дыши — дни без курения</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header"><a class="brand" href="#" aria-label="Дыши, главный экран" data-i18n-aria="home"><span class="brand-mark">✳</span> дыши</a><label class="language-label" for="language"><select id="language" aria-label="Язык"><option value="ru">Русский</option><option value="en">English</option><option value="fr">Français</option></select></label></header>
+    <section class="intro"><div class="eyebrow"><span></span><span data-i18n="eyebrow">ПО ОДНОМУ ДНЮ ЗА РАЗ</span></div><h1><span data-i18n="heading">Ты уже</span><br><em data-i18n="headingEm">на пути.</em></h1><p data-i18n="intro">Каждый день без сигарет — это время, которое ты даришь себе.</p></section>
+    <section class="counter-card" aria-label="Время без курения" data-i18n-aria="counterAria">
+      <div class="card-top"><span data-i18n="progress">ТВОЙ ПРОГРЕСС</span><span class="sparkle">✳</span></div>
+      <div class="counter"><div class="number" id="days">0</div><div class="counter-label" id="day-label">дней<br>без курения</div></div>
+      <div class="card-bottom"><span id="elapsed">0 ч · 0 мин · 0 сек</span><span class="card-heart">♡</span></div>
+    </section>
+    <div class="date-row"><div><span class="small-label" data-i18n="start">НАЧАЛО ПУТИ</span><strong id="start-display">Сегодня</strong></div><button class="edit-button" id="edit" type="button" aria-label="Изменить дату начала" data-i18n-aria="editAria"><span data-i18n="edit">Изменить</span> <span>↗</span></button></div>
+    <section class="message"><span class="message-icon">✺</span><div><h2 data-i18n="messageTitle">Ты делаешь это для себя</h2><p data-i18n="messageBody">Не нужно быть идеальным. Просто продолжай, шаг за шагом.</p></div></section>
+    <footer><span data-i18n="footer">СЕГОДНЯ — ХОРОШИЙ ДЕНЬ, ЧТОБЫ ПРОДОЛЖАТЬ</span><span>✳</span></footer>
+  </main>
+  <dialog id="date-dialog"><form id="date-form"><div class="dialog-top"><span class="small-label" data-i18n="dialogEyebrow">ТВОЯ ТОЧКА ОТСЧЁТА</span><button class="close" type="button" id="close" aria-label="Закрыть" data-i18n-aria="close">×</button></div><h2 data-i18n="dialogTitle">Когда ты бросил(а) курить?</h2><p data-i18n="dialogBody">Выбери дату и время последней сигареты.</p><label for="start-date" data-i18n="dateLabel">Дата и время</label><input id="start-date" type="datetime-local" required><p class="error" id="error" role="alert"></p><button class="save" type="submit" data-i18n="save">Сохранить</button></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
