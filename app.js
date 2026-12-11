@@ -1,59 +1,209 @@
-const key = 'smoke-free-start';
-const languageKey = 'smoke-free-language';
-const translations = {
-  ru: { title:'Дыши — дни без курения', home:'Дыши, главный экран', languageLabel:'Язык', eyebrow:'ПО ОДНОМУ ДНЮ ЗА РАЗ', heading:'Ты уже', headingEm:'на пути.', intro:'Каждый день без сигарет — это время, которое ты даришь себе.', counterAria:'Время без курения', progress:'ТВОЙ ПРОГРЕСС', smokeFree:'без курения', units:['ч', 'мин', 'сек'], start:'НАЧАЛО ПУТИ', edit:'Изменить', editAria:'Изменить дату начала', messageTitle:'Ты делаешь это для себя', messageBody:'Не нужно быть идеальным. Просто продолжай, шаг за шагом.', footer:'СЕГОДНЯ — ХОРОШИЙ ДЕНЬ, ЧТОБЫ ПРОДОЛЖАТЬ', dialogEyebrow:'ТВОЯ ТОЧКА ОТСЧЁТА', close:'Закрыть', dialogTitle:'Когда ты бросил(а) курить?', dialogBody:'Выбери дату и время последней сигареты.', dateLabel:'Дата и время', save:'Сохранить', error:'Выбери дату и время не позже текущего момента.' },
-  en: { title:'Breathe — smoke-free days', home:'Breathe, home', languageLabel:'Language', eyebrow:'ONE DAY AT A TIME', heading:'You’re already', headingEm:'on your way.', intro:'Every smoke-free day is time you give back to yourself.', counterAria:'Time without smoking', progress:'YOUR PROGRESS', smokeFree:'smoke-free', units:['h', 'min', 'sec'], start:'YOUR START DATE', edit:'Change', editAria:'Change start date', messageTitle:'You’re doing this for yourself', messageBody:'You don’t have to be perfect. Just keep going, one step at a time.', footer:'TODAY IS A GOOD DAY TO KEEP GOING', dialogEyebrow:'YOUR STARTING POINT', close:'Close', dialogTitle:'When did you quit smoking?', dialogBody:'Choose the date and time of your last cigarette.', dateLabel:'Date and time', save:'Save', error:'Choose a date and time no later than now.' },
-  fr: { title:'Respire — jours sans tabac', home:'Respire, accueil', languageLabel:'Langue', eyebrow:'UN JOUR À LA FOIS', heading:'Tu es déjà', headingEm:'en chemin.', intro:'Chaque jour sans cigarette est du temps que tu t’offres.', counterAria:'Temps sans tabac', progress:'TES PROGRÈS', smokeFree:'sans tabac', units:['h', 'min', 's'], start:'DÉBUT DU PARCOURS', edit:'Modifier', editAria:'Modifier la date de début', messageTitle:'Tu fais ça pour toi', messageBody:'Pas besoin d’être parfait. Continue simplement, un pas à la fois.', footer:'AUJOURD’HUI EST UN BEAU JOUR POUR CONTINUER', dialogEyebrow:'TON POINT DE DÉPART', close:'Fermer', dialogTitle:'Quand as-tu arrêté de fumer ?', dialogBody:'Choisis la date et l’heure de ta dernière cigarette.', dateLabel:'Date et heure', save:'Enregistrer', error:'Choisis une date et une heure qui ne sont pas dans le futur.' }
+const $ = id => document.getElementById(id);
+const copy = {
+  title:['Дыши — дни без курения','Breathe — smoke-free days','Respire — jours sans tabac'],
+  brand:['Дыши','Breathe','Respire'], language:['Язык','Language','Langue'],
+  settings:['Настройки','Settings','Réglages'], close:['Закрыть','Close','Fermer'],
+  free:['Без курения','Smoke-free','Sans tabac'], since:['С','Since','Depuis'],
+  edit:['Изменить дату','Edit start date','Modifier la date'],
+  saved:['Сэкономлено','Money saved','Économies'], skipped:['Не выкурено сигарет','Cigarettes skipped','Cigarettes évitées'],
+  urge:['Тянет курить?','Feeling an urge?','Envie de fumer ?'],
+  minute:['Минута дыхания','One minute of breathing','Une minute pour respirer'],
+  pace:['Дыши в удобном ритме. Если некомфортно, остановись.','Breathe at your own pace. Stop if uncomfortable.','Respire à ton rythme. Arrête en cas de gêne.'],
+  inhale:['Вдох','Breathe in','Inspire'], exhale:['Выдох','Breathe out','Expire'],
+  end:['Завершить','Finish','Terminer'], done:['Готово','Done','Bravo'],
+  goals:['Достижения','Milestones','Étapes'], all:['Все','See all','Tout voir'],
+  remaining:['Осталось','Time left','Temps restant'], target:['Цель','Goal','Objectif'],
+  local:['Прогресс хранится только в этом браузере.','Progress is saved only in this browser.','Progression enregistrée uniquement dans ce navigateur.'],
+  start:['Дата и время последней сигареты','Last cigarette','Dernière cigarette'],
+  daily:['Сигарет в день до отказа','Cigarettes per day before quitting','Cigarettes par jour avant l’arrêt'],
+  pack:['Сигарет в пачке','Cigarettes per pack','Cigarettes par paquet'],
+  price:['Цена пачки','Price per pack','Prix du paquet'], currency:['Валюта','Currency','Devise'],
+  estimate:['Расчёты приблизительные. Изменения применяются ко всему периоду.','Estimates use these values for the whole period.','Ces estimations couvrent toute la période avec ces valeurs.'],
+  save:['Сохранить','Save','Enregistrer'], game:['Бросок дня','Daily toss','Lancer du jour'],
+  invite:['Выбросить сигарету','Toss a cigarette','Jeter une cigarette'],
+  tip:['Перетащи сигарету в урну или нажми на неё.','Drag the cigarette to the bin or tap it.','Glisse la cigarette dans la poubelle ou touche-la.'],
+  win:['Бросок засчитан! До завтра.','Nice shot! See you tomorrow.','Bien joué ! À demain.'],
+  streak:['Серия','Streak','Série'], week:['Последние 7 дней','Last 7 days','7 derniers jours'],
+  units:[['д','ч','мин','с'],['d','h','min','s'],['j','h','min','s']]
 };
-const dialog = document.querySelector('#date-dialog');
-const input = document.querySelector('#start-date');
-const error = document.querySelector('#error');
-const languageSelect = document.querySelector('#language');
-let language = Object.hasOwn(translations, localStorage.getItem(languageKey)) ? localStorage.getItem(languageKey) : 'ru';
+const langs = ['ru','en','fr'];
+let lang = Math.max(0,langs.indexOf(localStorage.getItem('smoke-free-language')));
+const t = name => copy[name][lang];
+const locale = () => langs[lang];
+const key = 'smoke-free-start';
 let start = new Date(localStorage.getItem(key) || Date.now());
-if (Number.isNaN(start.getTime()) || start > new Date()) start = new Date();
-function pluralDays(n) {
-  if (language === 'en') return n === 1 ? 'day' : 'days';
-  if (language === 'fr') return n > 1 ? 'jours' : 'jour';
-  const lastTwo = n % 100, last = n % 10;
-  if (lastTwo >= 11 && lastTwo <= 14) return 'дней';
-  if (last === 1) return 'день';
-  if (last >= 2 && last <= 4) return 'дня';
-  return 'дней';
+if (!Number.isFinite(+start) || +start > Date.now()) start = new Date();
+localStorage.setItem(key,start.toISOString());
+let prefs = {daily:15,pack:20,price:200,currency:'₽'};
+try { Object.assign(prefs,JSON.parse(localStorage.getItem('smoke-free-budget'))); } catch {}
+const pad = n => String(n).padStart(2,'0');
+const localDay = d => [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
+const dateField = d => localDay(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+function days(n) {
+  const forms = [['день','дня','дней'],['day','days','days'],['jour','jours','jours']][lang];
+  const rule = new Intl.PluralRules(locale()).select(n);
+  return n+' '+forms[rule==='one'?0:rule==='few'?1:2];
+}
+const milestones = [1,6,12,24,72,168,336,720,1440,2160,4320,8760];
+const label = h => h<24 ? h+' '+t('units')[1] : days(h/24);
+const elapsed = () => Math.max(0,Math.floor((Date.now()-start)/1000));
+function duration(seconds) {
+  const u=t('units');
+  return [86400,3600,60,1].map((v,i)=>{
+    const value=Math.floor(seconds/v);
+    seconds%=v;
+    return value?value+' '+u[i]:'';
+  }).filter(Boolean).slice(0,2).join(' ');
 }
 function render() {
-  const seconds = Math.max(0, Math.floor((Date.now() - start.getTime()) / 1000));
-  const days = Math.floor(seconds / 86400);
-  const t = translations[language];
-  document.querySelector('#days').textContent = days;
-  document.querySelector('#day-label').replaceChildren(document.createTextNode(pluralDays(days)), document.createElement('br'), document.createTextNode(t.smokeFree));
-  document.querySelector('#elapsed').textContent = `${Math.floor(seconds % 86400 / 3600)} ${t.units[0]} · ${Math.floor(seconds % 3600 / 60)} ${t.units[1]} · ${seconds % 60} ${t.units[2]}`;
-  document.querySelector('#start-display').textContent = new Intl.DateTimeFormat(language, { day:'numeric', month:'long', year:'numeric' }).format(start);
+  const s=elapsed(), d=Math.floor(s/86400);
+  $('days').textContent=d;
+  $('unit').textContent=days(d).split(' ')[1];
+  $('clock').innerHTML=[Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60]
+    .map((v,i)=>'<span>'+pad(v)+' <small>'+t('units')[i+1]+'</small></span>').join('<em>:</em>');
+  const count=s/86400*prefs.daily;
+  $('number').textContent='≈ '+Math.floor(count).toLocaleString(locale());
+  $('money').textContent='≈ '+Math.floor(count*prefs.price/prefs.pack).toLocaleString(locale())+' '+prefs.currency;
+  const goal=milestones.find(h=>h*3600>s);
+  const fraction=goal?s/(goal*3600):1;
+  $('next').textContent=goal?t('target')+' · '+label(goal):t('done')+' ✓';
+  $('bar').value=fraction;
+  $('bar').setAttribute('aria-label',$('next').textContent);
+  $('percent').textContent=Math.floor(fraction*100)+'%';
+  $('left').textContent=goal?t('remaining')+' '+duration(goal*3600-s):days(d);
+  if ($('awards').open) renderList();
+  refreshGame();
 }
-function setLanguage() {
-  const t = translations[language];
-  document.documentElement.lang = language;
-  document.title = t.title;
-  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
-  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t[el.dataset.i18nAria]); });
-  languageSelect.setAttribute('aria-label', t.languageLabel);
-  languageSelect.value = language;
-  if (error.textContent) error.textContent = t.error;
+function renderList(){
+  const s=elapsed();
+  $('list').innerHTML=milestones.map(h=>{
+    const won=s>=h*3600;
+    return '<div class="row '+(won?'done':'')+'"><span>'+label(h)+'</span><span>'+(won?'✓ '+t('done'):duration(h*3600-s))+'</span></div>';
+  }).join('');
+}
+function translate(){
+  document.documentElement.lang=locale();
+  document.title=t('title');
+  $('language').selectedIndex=lang;
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll('[data-label]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.label)));
+  $('since').textContent=t('since')+' '+start.toLocaleDateString(locale(),{day:'numeric',month:'short',year:'numeric'});
   render();
 }
-function localDateTime(date) {
-  const pad = n => String(n).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+$('language').onchange=()=>{
+  lang=$('language').selectedIndex;
+  localStorage.setItem('smoke-free-language',locale());
+  translate();
+};
+document.querySelectorAll('.close').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
+for (const id of ['edit','cash','count','settings']) $(id).onclick=()=>{
+  $('date').value=dateField(start);
+  $('date').max=dateField(new Date());
+  for(const name of Object.keys(prefs)) $(name).value=prefs[name];
+  $('prefs').showModal();
+};
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  if ($('date').value!==dateField(start)) start=new Date($('date').value);
+  for(const name of Object.keys(prefs)) prefs[name]=name==='currency'?$(name).value:$(name).valueAsNumber;
+  localStorage.setItem(key,start.toISOString());
+  localStorage.setItem('smoke-free-budget',JSON.stringify(prefs));
+  translate();
+  $('prefs').close();
+};
+$('all').onclick=()=>{ renderList(); $('awards').showModal(); };
+let breathTimer;
+$('exercise').onclick=()=>{
+  const began=Date.now();
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('session').showModal();
+  function breathe(){
+    const sec=Math.min(60,(Date.now()-began)/1000), cycle=sec%10;
+    $('phase').textContent=t(sec>=60?'done':cycle<4?'inhale':'exhale');
+    $('timer').textContent=Math.ceil(60-sec)+' '+t('units')[3];
+    document.querySelector('.orb').style.setProperty('--scale',still?1:.66+.34*Math.min(cycle/4,(10-cycle)/6));
+    if(sec>=60) clearInterval(breathTimer);
+  }
+  breathTimer=setInterval(breathe,80);
+  breathe();
+};
+$('finish').onclick=()=>$('session').close();
+$('session').onclose=()=>clearInterval(breathTimer);
+
+const tossKey='smoke-free-toss-';
+const hasToss=d=>localStorage.getItem(tossKey+localDay(d))==='1';
+function offsetDay(d,n){
+  return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
 }
-if (!localStorage.getItem(key)) localStorage.setItem(key, start.toISOString());
-languageSelect.addEventListener('change', () => { language = languageSelect.value; localStorage.setItem(languageKey, language); setLanguage(); });
-document.querySelector('#edit').addEventListener('click', () => { input.value = localDateTime(start); input.max = localDateTime(new Date()); error.textContent = ''; dialog.showModal(); });
-document.querySelector('#close').addEventListener('click', () => dialog.close());
-document.querySelector('#date-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const selected = new Date(input.value);
-  if (Number.isNaN(selected.getTime()) || selected > new Date()) { error.textContent = translations[language].error; return; }
-  start = selected; localStorage.setItem(key, start.toISOString()); render(); dialog.close();
-});
-setLanguage();
-setInterval(render, 1000);
+let gameState, drag, flying=false;
+function refreshGame(){
+  const today=new Date(), won=hasToss(today);
+  const state=[localDay(today),won,lang].join();
+  if (state===gameState || flying) return;
+  gameState=state;
+  let streak=0;
+  while(hasToss(offsetDay(today,(won?0:-1)-streak))) streak++;
+  $('status').textContent=won?'✓ '+t('done')+' · '+days(streak):t('invite');
+  $('tip').textContent=t(won?'win':'tip');
+  $('cig').hidden=won;
+  $('flower').hidden=!won;
+  $('streak').textContent=t('streak')+' · '+days(streak);
+  $('week').replaceChildren();
+  for(let n=-6;n<=0;n++){
+    const date=offsetDay(today,n), hit=hasToss(date);
+    const cell=document.createElement('span');
+    cell.textContent=date.toLocaleDateString(locale(),{weekday:'short'});
+    cell.setAttribute('aria-label',date.toLocaleDateString(locale())+(hit?' '+t('done'):''));
+    const mark=document.createElement('b');
+    mark.textContent=hit?'✿':'·';
+    if(hit) mark.className='won';
+    cell.append(mark);
+    $('week').append(cell);
+  }
+}
+$('play').onclick=()=>{refreshGame();$('game').showModal();};
+const cig=$('cig');
+function resetDrag(){
+  drag=null;
+  cig.style.translate='';
+}
+function toss(){
+  if(flying || hasToss(new Date())) return;
+  flying=true;
+  const from=cig.getBoundingClientRect(),to=$('bin').getBoundingClientRect();
+  const dx=to.left+to.width/2-from.left-from.width/2;
+  const dy=to.top+16-from.top-from.height/2;
+  localStorage.setItem(tossKey+localDay(new Date()),'1');
+  const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:580;
+  const animation=cig.animate([
+    {translate:'0px 0px',rotate:'0deg',scale:1},
+    {translate:dx/2+'px '+(dy-48)+'px',rotate:'200deg',scale:.7,offset:.65},
+    {translate:dx+'px '+dy+'px',rotate:'360deg',scale:.05}
+  ],{duration,easing:'ease-in-out',composite:'add'});
+  animation.finished.finally(()=>{
+    resetDrag();
+    flying=false;
+    refreshGame();
+  });
+}
+cig.onpointerdown=e=>{
+  if(flying || !e.isPrimary || e.button!==0) return;
+  cig.setPointerCapture(e.pointerId);
+  drag={x:e.clientX,y:e.clientY,id:e.pointerId};
+};
+cig.onpointermove=e=>{
+  if(drag?.id===e.pointerId) cig.style.translate=(e.clientX-drag.x)+'px '+(e.clientY-drag.y)+'px';
+};
+cig.onpointerup=e=>{
+  if(drag?.id!==e.pointerId) return;
+  const r=$('bin').getBoundingClientRect();
+  const tap=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<10;
+  drag=null;
+  if(tap || (e.clientX>=r.left-14 && e.clientX<=r.right+14 && e.clientY>=r.top-12 && e.clientY<=r.bottom)) toss();
+  else resetDrag();
+};
+cig.onpointercancel=resetDrag;
+cig.onclick=e=>{if(e.detail===0) toss();};
+$('game').onclose=resetDrag;
+translate();
+setInterval(render,1000);

@@ -1,26 +1,66 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f4ee">
-  <title>Дыши — дни без курения</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f2">
+<title>Дыши — дни без курения</title>
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-  <main class="app">
-    <header class="header"><a class="brand" href="#" aria-label="Дыши, главный экран" data-i18n-aria="home"><span class="brand-mark">✳</span> дыши</a><label class="language-label" for="language"><select id="language" aria-label="Язык"><option value="ru">Русский</option><option value="en">English</option><option value="fr">Français</option></select></label></header>
-    <section class="intro"><div class="eyebrow"><span></span><span data-i18n="eyebrow">ПО ОДНОМУ ДНЮ ЗА РАЗ</span></div><h1><span data-i18n="heading">Ты уже</span><br><em data-i18n="headingEm">на пути.</em></h1><p data-i18n="intro">Каждый день без сигарет — это время, которое ты даришь себе.</p></section>
-    <section class="counter-card" aria-label="Время без курения" data-i18n-aria="counterAria">
-      <div class="card-top"><span data-i18n="progress">ТВОЙ ПРОГРЕСС</span><span class="sparkle">✳</span></div>
-      <div class="counter"><div class="number" id="days">0</div><div class="counter-label" id="day-label">дней<br>без курения</div></div>
-      <div class="card-bottom"><span id="elapsed">0 ч · 0 мин · 0 сек</span><span class="card-heart">♡</span></div>
-    </section>
-    <div class="date-row"><div><span class="small-label" data-i18n="start">НАЧАЛО ПУТИ</span><strong id="start-display">Сегодня</strong></div><button class="edit-button" id="edit" type="button" aria-label="Изменить дату начала" data-i18n-aria="editAria"><span data-i18n="edit">Изменить</span> <span>↗</span></button></div>
-    <section class="message"><span class="message-icon">✺</span><div><h2 data-i18n="messageTitle">Ты делаешь это для себя</h2><p data-i18n="messageBody">Не нужно быть идеальным. Просто продолжай, шаг за шагом.</p></div></section>
-    <footer><span data-i18n="footer">СЕГОДНЯ — ХОРОШИЙ ДЕНЬ, ЧТОБЫ ПРОДОЛЖАТЬ</span><span>✳</span></footer>
-  </main>
-  <dialog id="date-dialog"><form id="date-form"><div class="dialog-top"><span class="small-label" data-i18n="dialogEyebrow">ТВОЯ ТОЧКА ОТСЧЁТА</span><button class="close" type="button" id="close" aria-label="Закрыть" data-i18n-aria="close">×</button></div><h2 data-i18n="dialogTitle">Когда ты бросил(а) курить?</h2><p data-i18n="dialogBody">Выбери дату и время последней сигареты.</p><label for="start-date" data-i18n="dateLabel">Дата и время</label><input id="start-date" type="datetime-local" required><p class="error" id="error" role="alert"></p><button class="save" type="submit" data-i18n="save">Сохранить</button></form></dialog>
-  <script src="app.js"></script>
-</body>
-</html>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="wind" viewBox="0 0 24 24"><path d="M2 8h10a3 3 0 1 0-3-3M1 12h18a3 3 0 1 0-3-3M4 16h9a3 3 0 1 1-3 3"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="m10 2-.7 2.4-2 .99-2.5-.55-2 3.6L4.5 10v4l-1.7 1.6 2 3.6 2.5-.55 2 .99L10 22h4l.7-2.36 2-.99 2.5.55 2-3.6-1.7-1.6v-4l1.7-1.6-2-3.6-2.5.55-2-.99L14 2z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m3 21 5-1 13-13-4-4L4 16zM14 6l4 4"/></symbol>
+</defs></svg>
+<main>
+<header><div class="brand"><svg><use href="#wind"/></svg><span data-t="brand"></span></div>
+<label class="lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+<select id="language" data-label="language"><option>RU</option><option>EN</option><option>FR</option></select></label>
+<button id="settings" data-label="settings"><svg><use href="#gear"/></svg></button></header>
+<section class="hero">
+<div class="tag"><i></i><span data-t="free"></span></div>
+<h1><span id="days"></span> <span id="unit"></span></h1>
+<div id="clock"></div>
+<button id="edit" data-label="edit"><span id="since"></span><svg><use href="#pen"/></svg></button>
+</section>
+<div class="stats">
+<button id="cash"><svg viewBox="0 0 24 24"><path d="M20 9V7H5a2 2 0 0 1 0-4h13v4M3 5v14q0 2 2 2h15v-5M21 11h-5a2 2 0 0 0 0 5h5z"/></svg><span data-t="saved"></span><strong id="money"></strong></button>
+<button id="count"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M12 16H2v-4h6m7 0h3v3m3-3v4M21 9c0-6-5-2-5-7M17 9c0-3-5-1-5-6M6 12v4"/></svg><span data-t="skipped"></span><strong id="number"></strong></button>
+</div>
+<div class="actions"><button id="play"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 4h6M6 7l1 14h10l1-14M10 11v6m4-6v6"/></svg><span><b data-t="game"></b><small id="status"></small></span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+<button class="relief" id="exercise"><svg><use href="#wind"/></svg><span><b data-t="urge"></b><small data-t="minute"></small></span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+</div>
+<section class="goals"><div class="row"><h2 data-t="goals"></h2><button id="all"><span data-t="all"></span> ›</button></div>
+<div class="row"><b id="next"></b><span id="percent"></span></div><progress id="bar" max="1"></progress><p id="left"></p></section>
+<footer data-t="local"></footer>
+</main>
+<dialog id="prefs"><form id="form">
+<div class="row"><h2 data-t="settings"></h2><button class="close" type="button" data-label="close">×</button></div>
+<label><span data-t="start"></span><input id="date" type="datetime-local" required></label>
+<label><span data-t="daily"></span><input id="daily" type="number" inputmode="numeric" min="1" max="500" required></label>
+<label><span data-t="pack"></span><input id="pack" type="number" inputmode="numeric" min="1" max="500" required></label>
+<label><span data-t="price"></span><input id="price" type="number" step=".01" min="0" max="9999999" inputmode="decimal" required></label>
+<label><span data-t="currency"></span><select id="currency"><option>₽</option><option>€</option><option>$</option><option>£</option><option>₸</option></select></label>
+<p data-t="estimate"></p><button class="primary" data-t="save"></button></form></dialog>
+<dialog id="awards"><div class="row"><h2 data-t="goals"></h2><button class="close" data-label="close">×</button></div><div id="list"></div></dialog>
+<dialog id="session"><div class="row"><h2 data-t="minute"></h2><button class="close" data-label="close">×</button></div><p data-t="pace"></p><div class="orb"><b id="phase"></b><span id="timer"></span></div><button id="finish" class="primary" data-t="end"></button></dialog>
+<dialog id="game">
+<div class="row"><h2 data-t="game"></h2><button class="close" data-label="close">×</button></div>
+<p id="tip" role="status"></p>
+<div class="scene">
+<svg id="bin" viewBox="0 0 120 135" aria-hidden="true">
+<ellipse cx="60" cy="122" rx="57" ry="9" fill="#387558" opacity=".22"/>
+<path fill="#15645a" d="M12 19h96l-11 93c-1 16-73 16-74 0z"/>
+<path fill="#298e76" d="M12 19h73l-9 102q-50 4-53-9z"/>
+<ellipse cx="60" cy="19" rx="54" ry="16" fill="#42ae8e"/>
+<ellipse cx="60" cy="18" rx="47" ry="11" fill="#103f3d"/>
+<path fill="#edffcd" d="M57 89Q29 68 78 52q4 35-17 37l7-21z"/>
+</svg>
+<button id="cig" data-label="invite"></button><div id="flower" hidden>✿</div>
+</div>
+<div class="row"><b data-t="week"></b><span id="streak"></span></div>
+<div id="week"></div>
+</dialog>
+<script src="app.js?v=2"></script>
+</body></html>
