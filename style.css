@@ -97,3 +97,33 @@ strong{font-size:23px;margin-top:auto}
 #week b{display:block;font-size:24px;color:#90a49c}
 #week .won{color:#bc5022}
 #streak{font-size:14px}
+
+/* Companion */
+#pet{position:absolute;bottom:2%;right:5%;width:21%;border-radius:50%}
+.cat{width:100%;height:auto;stroke:none;overflow:visible}
+.tail{transform-origin:120px 143px;animation:sway 3s ease-in-out infinite alternate}
+.eyes{transform-origin:86px 68px;animation:blink 5s infinite}
+.head{transform-origin:86px 100px}
+.love,.sad,.down .happy{display:none}
+.purr .love,.down .sad{display:block}
+.purr .head{animation:nuzzle .7s ease}
+.purr .eyes{transform:scaleY(.14);animation:none}
+.purr .love{animation:float 1.2s ease-out forwards}
+.down .head{transform:translateY(12px) rotate(6deg);transition:transform .65s ease}
+.down .ears{transform:translateY(11px)}
+.down .tail{animation:none;transform:rotate(23deg)}
+.down .tear{animation:tear 1.65s .55s ease-in both}
+@keyframes sway{to{transform:rotate(13deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes nuzzle{50%{transform:translateY(-5px) rotate(-8deg)}}
+@keyframes float{to{transform:translateY(-26px);opacity:0}}
+@keyframes tear{0%{opacity:0}25%,70%{opacity:1}100%{opacity:0;transform:translateY(38px)}}
+.reset{width:100%;min-height:60px;justify-content:center;gap:12px;background:#ffede7;border:1px solid #edc8bb;color:#983b2d;font-weight:bold;border-radius:20px;margin-top:16px;font-size:17px}
+#restart{text-align:center}
+#portrait{width:165px;margin:0 auto 16px}
+#restart p{font-size:16px}
+#restart button{min-height:54px;border-radius:16px;font-size:16px}
+#restart .reset{margin-top:10px}
+@media(max-width:750px){#pet{width:min(36%,145px);right:2%;bottom:1%}.reset{margin-top:10px}}
+@media(max-width:365px){#pet{width:30%;right:1%}#edit{padding:0 10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.cat *{animation:none!important}}

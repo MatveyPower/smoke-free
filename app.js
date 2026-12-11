@@ -1,5 +1,14 @@
 const $ = id => document.getElementById(id);
 const copy = {
+  pet:['Погладить котика','Pet the cat','Caresser le chat'],
+  reset:['Обнулить счётчик','Reset counter','Remettre à zéro'],
+  question:['Начать отсчёт заново?','Start again?','Repartir de zéro ?'],
+  explain:['Время, экономия и достижения начнутся с нуля. Настройки и серия бросков сохранятся.','Time, savings and milestones will reset. Settings and your toss streak will stay.','Le temps, les économies et les étapes seront remis à zéro. Tes réglages et ta série de lancers seront conservés.'],
+  cancel:['Отмена','Cancel','Annuler'],
+  fresh:['Начинаем заново','A fresh start','Un nouveau départ'],
+  support:['Ты уже знаешь, как начать. Я рядом.','You know how to start. I’m here with you.','Tu sais déjà comment commencer. Je suis là.'],
+  undo:['Вернуть прежний счётчик','Undo reset','Annuler la remise à zéro'],
+  go:['Продолжить','Continue','Continuer'],
   title:['Дыши — дни без курения','Breathe — smoke-free days','Respire — jours sans tabac'],
   brand:['Дыши','Breathe','Respire'], language:['Язык','Language','Langue'],
   settings:['Настройки','Settings','Réglages'], close:['Закрыть','Close','Fermer'],
@@ -207,3 +216,47 @@ cig.onclick=e=>{if(e.detail===0) toss();};
 $('game').onclose=resetDrag;
 translate();
 setInterval(render,1000);
+
+$('portrait').append($('pet').firstElementChild.cloneNode(true));
+let petTimeout, moodTimeout, previousStart;
+function petCat(){
+  clearTimeout(petTimeout);
+  $('pet').classList.add('purr');
+  petTimeout=setTimeout(()=>$('pet').classList.remove('purr'),1250);
+}
+$('pet').onclick=petCat;
+function changeStart(date){
+  localStorage.setItem(key,date.toISOString());
+  start=date;
+  translate();
+}
+$('reset').onclick=()=>{
+  previousStart=null;
+  $('portrait').className='';
+  $('question').textContent=t('question');
+  $('explain').textContent=t('explain');
+  $('cancel').textContent=t('cancel');
+  $('confirm').textContent=t('reset');
+  $('restart').showModal();
+};
+$('cancel').onclick=()=>$('restart').close();
+$('confirm').onclick=()=>{
+  if(previousStart){
+    changeStart(previousStart);
+    $('restart').close();
+    return;
+  }
+  previousStart=start;
+  changeStart(new Date());
+  $('portrait').className='down';
+  $('question').textContent=t('fresh');
+  $('explain').textContent=t('support');
+  $('cancel').textContent=t('go');
+  $('confirm').textContent=t('undo');
+  $('cancel').focus();
+  moodTimeout=setTimeout(()=>$('portrait').className='purr',2600);
+};
+$('restart').onclose=()=>{
+  clearTimeout(moodTimeout);
+  if(previousStart) petCat();
+};
