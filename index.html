@@ -1,107 +1,17 @@
 <!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6f7f2">
-<title>Дыши — дни без курения</title>
-<link rel="stylesheet" href="style.css?v=3">
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="wind" viewBox="0 0 24 24"><path d="M2 8h10a3 3 0 1 0-3-3M1 12h18a3 3 0 1 0-3-3M4 16h9a3 3 0 1 1-3 3"/></symbol>
-<symbol id="gear" viewBox="0 0 24 24"><path d="m10 2-.7 2.4-2 .99-2.5-.55-2 3.6L4.5 10v4l-1.7 1.6 2 3.6 2.5-.55 2 .99L10 22h4l.7-2.36 2-.99 2.5.55 2-3.6-1.7-1.6v-4l1.7-1.6-2-3.6-2.5.55-2-.99L14 2z"/><circle cx="12" cy="12" r="3.3"/></symbol>
-<symbol id="pen" viewBox="0 0 24 24"><path d="m3 21 5-1 13-13-4-4L4 16zM14 6l4 4"/></symbol>
-</defs></svg>
-<main>
-<header><div class="brand"><svg><use href="#wind"/></svg><span data-t="brand"></span></div>
-<label class="lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
-<select id="language" data-label="language"><option>RU</option><option>EN</option><option>FR</option></select></label>
-<button id="settings" data-label="settings"><svg><use href="#gear"/></svg></button></header>
-<section class="hero">
-<div class="tag"><i></i><span data-t="free"></span></div>
-<h1><span id="days"></span> <span id="unit"></span></h1>
-<div id="clock"></div>
-<button id="edit" data-label="edit"><span id="since"></span><svg><use href="#pen"/></svg></button>
-<button id="pet" data-label="pet">
-<svg class="cat" viewBox="0 0 180 170" aria-hidden="true">
-<ellipse cx="92" cy="155" rx="77" ry="10" fill="#163a3a" opacity=".23"/>
-<g class="tail" fill="none" stroke-width="18">
-<path stroke="#b65c30" d="M114 144Q173 155 160 108"/>
-<path stroke="#f59848" stroke-width="14" d="M114 143Q171 154 160 108"/>
-<path stroke="#ffeed2" stroke-width="15" d="M162 118L160 108"/>
-</g>
-<g stroke="#87452e" stroke-width="3">
-<path fill="#efa04f" d="M54 84Q6 159 56 154H120Q159 150 117 84Z"/>
-<ellipse cx="87" cy="125" rx="31" ry="32" fill="#fff2d6" stroke="none"/>
-<path fill="#fff3dc" d="M54 138Q39 159 65 157Q83 158 77 142M96 142Q89 158 110 157Q134 158 118 138"/>
-<g class="head">
-<g class="ears" fill="#ffa652">
-<path d="M29 63Q18 7 28 7Q36 4 68 33M104 33Q140 1 146 8Q153 17 143 65"/>
-<path fill="#ffb5a2" stroke="none" d="M36 50L32 18 58 38M113 38L140 18 137 52"/>
-</g>
-<path fill="#ffad5c" d="M28 52Q41 26 86 26T144 52Q168 112 86 113T28 52Z"/>
-<path fill="#fff3dc" stroke="none" d="M31 87Q42 75 62 77C81 79 76 60 86 60S92 79 110 77Q131 75 142 87Q130 112 86 111T31 87"/>
-<path stroke="none" fill="#db7534" d="M63 31q9 31 10-2M80 28q6 38 12 0M99 29q2 33 10 2M29 57l17 6-20 1M145 57l-18 6 20 1"/>
-<g fill="#40281f" stroke="none" class="eyes">
-<ellipse cx="58" cy="68" rx="7" ry="9"/><ellipse cx="114" cy="68" rx="7" ry="9"/>
-<g fill="white"><circle cx="56" cy="65" r="2.6"/><circle cx="112" cy="65" r="2.6"/></g></g>
-<path class="happy" d="M74 84q6 9 12 0 6 9 12 0"/>
-<path class="sad" d="M77 92q9-8 18 0M48 56q11 0 16-8M108 48q5 8 16 8"/>
-<path fill="#a54d40" stroke="none" d="M80 78q6-4 12 0l-6 7Z"/>
-<path stroke-width="2" d="M39 81L12 78M39 87L15 91M133 81L160 78M133 87L157 91"/>
-<g fill="#f49682" stroke="none"><ellipse cx="47" cy="80" rx="8" ry="4"/><ellipse cx="125" cy="80" rx="8" ry="4"/></g>
-<path class="sad tear" d="M114 75q-13 18 0 18t0-18" fill="#81dafa" stroke="#418bb7" stroke-width="1.5"/>
-</g></g>
-<path class="love" fill="#ed6455" stroke="white" stroke-width="2" d="M151 44C106 17 143 1 151 20C162 1 195 17 151 44"/>
-</svg>
-</button>
-</section>
-<div class="stats">
-<button id="cash"><svg viewBox="0 0 24 24"><path d="M20 9V7H5a2 2 0 0 1 0-4h13v4M3 5v14q0 2 2 2h15v-5M21 11h-5a2 2 0 0 0 0 5h5z"/></svg><span data-t="saved"></span><strong id="money"></strong></button>
-<button id="count"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M12 16H2v-4h6m7 0h3v3m3-3v4M21 9c0-6-5-2-5-7M17 9c0-3-5-1-5-6M6 12v4"/></svg><span data-t="skipped"></span><strong id="number"></strong></button>
-</div>
-<div class="actions"><button id="play"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 4h6M6 7l1 14h10l1-14M10 11v6m4-6v6"/></svg><span><b data-t="game"></b><small id="status"></small></span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-<button class="relief" id="exercise"><svg><use href="#wind"/></svg><span><b data-t="urge"></b><small data-t="minute"></small></span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-</div>
-<section class="goals"><div class="row"><h2 data-t="goals"></h2><button id="all"><span data-t="all"></span> ›</button></div>
-<div class="row"><b id="next"></b><span id="percent"></span></div><progress id="bar" max="1"></progress><p id="left"></p></section>
-<button id="reset" class="reset"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg><span data-t="reset"></span></button>
-<footer data-t="local"></footer>
-</main>
-<dialog id="restart" aria-labelledby="question" aria-describedby="explain">
-<div id="portrait"></div>
-<h2 id="question" data-t="question"></h2>
-<p id="explain" data-t="explain"></p>
-<button id="cancel" class="primary" data-t="cancel" autofocus></button>
-<button id="confirm" class="reset" data-t="reset"></button>
-</dialog>
-<dialog id="prefs"><form id="form">
-<div class="row"><h2 data-t="settings"></h2><button class="close" type="button" data-label="close">×</button></div>
-<label><span data-t="start"></span><input id="date" type="datetime-local" required></label>
-<label><span data-t="daily"></span><input id="daily" type="number" inputmode="numeric" min="1" max="500" required></label>
-<label><span data-t="pack"></span><input id="pack" type="number" inputmode="numeric" min="1" max="500" required></label>
-<label><span data-t="price"></span><input id="price" type="number" step=".01" min="0" max="9999999" inputmode="decimal" required></label>
-<label><span data-t="currency"></span><select id="currency"><option>₽</option><option>€</option><option>$</option><option>£</option><option>₸</option></select></label>
-<p data-t="estimate"></p><button class="primary" data-t="save"></button></form></dialog>
-<dialog id="awards"><div class="row"><h2 data-t="goals"></h2><button class="close" data-label="close">×</button></div><div id="list"></div></dialog>
-<dialog id="session"><div class="row"><h2 data-t="minute"></h2><button class="close" data-label="close">×</button></div><p data-t="pace"></p><div class="orb"><b id="phase"></b><span id="timer"></span></div><button id="finish" class="primary" data-t="end"></button></dialog>
-<dialog id="game">
-<div class="row"><h2 data-t="game"></h2><button class="close" data-label="close">×</button></div>
-<p id="tip" role="status"></p>
-<div class="scene">
-<svg id="bin" viewBox="0 0 120 135" aria-hidden="true">
-<ellipse cx="60" cy="122" rx="57" ry="9" fill="#387558" opacity=".22"/>
-<path fill="#15645a" d="M12 19h96l-11 93c-1 16-73 16-74 0z"/>
-<path fill="#298e76" d="M12 19h73l-9 102q-50 4-53-9z"/>
-<ellipse cx="60" cy="19" rx="54" ry="16" fill="#42ae8e"/>
-<ellipse cx="60" cy="18" rx="47" ry="11" fill="#103f3d"/>
-<path fill="#edffcd" d="M57 89Q29 68 78 52q4 35-17 37l7-21z"/>
-</svg>
-<button id="cig" data-label="invite"></button><div id="flower" hidden>✿</div>
-</div>
-<div class="row"><b data-t="week"></b><span id="streak"></span></div>
-<div id="week"></div>
-</dialog>
-<script src="app.js?v=3"></script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f6f7f2" />
+    <title>Дыши — дни без курения</title>
+    <script type="module" crossorigin src="./pages-assets/index-BTpKkk_d.js"></script>
+    <link rel="stylesheet" crossorigin href="./pages-assets/index-B-QeWOSl.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
